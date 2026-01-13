@@ -1,1 +1,250 @@
-# Welcome to my Website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio</title>
+
+<style>
+:root{
+  --pink:#ff4d94;
+  --pink-light:#ff85b3;
+  --bg:#fff0f6;
+  --dark:#333;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+
+
+.blob{
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:radial-gradient(circle,var(--pink-light),transparent 70%);
+  filter:blur(40px);
+  z-index:-1;
+}
+.blob.one{top:-100px;left:-100px;}
+.blob.two{bottom:-100px;right:-100px;}
+
+nav{
+  position:sticky;
+  top:0;
+  background:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  box-shadow:0 10px 20px rgba(0,0,0,.05);
+  z-index:10;
+}
+nav a{
+  text-decoration:none;
+  color:var(--dark);
+  margin-left:20px;
+  font-weight:500;
+}
+nav a:hover{color:var(--pink);}
+
+
+header{
+  padding:100px 20px 80px;
+  text-align:center;
+  background:linear-gradient(135deg,var(--pink),var(--pink-light));
+  color:white;
+}
+header h1{font-size:3.2rem;}
+header p{font-size:1.2rem;margin-top:10px;}
+
+
+section{
+  max-width:1000px;
+  margin:80px auto;
+  padding:0 20px;
+}
+.section-title{
+  font-size:2rem;
+  color:var(--pink);
+  margin-bottom:25px;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 20px 40px rgba(255,77,148,.15);
+  margin-bottom:25px;
+  transform:translateY(40px);
+  opacity:0;
+  transition:.8s;
+}
+.card.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.skill{
+  padding:10px 18px;
+  background:#ffe0ec;
+  border-radius:30px;
+  color:var(--pink);
+  font-weight:500;
+}
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.project{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.project:hover{
+  transform:translateY(-8px);
+  box-shadow:0 25px 50px rgba(255,77,148,.25);
+}
+
+
+.timeline{
+  border-left:4px solid var(--pink);
+  padding-left:25px;
+}
+.timeline p{
+  margin-bottom:15px;
+}
+
+footer{
+  background:var(--pink);
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:80px;
+}
+
+
+@media(max-width:600px){
+  header h1{font-size:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+
+<nav>
+  <strong>Daryl.</strong>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Daryl Dajao A.</h1>
+  <p>BS Information Technology Student | OJT Applicant</p>
+</header>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="card reveal">
+    <p>
+      I am a Bachelor of Science in Information Technology student passionate
+      about web development and system design. I aim to gain hands-on experience
+      through an On-the-Job Training opportunity and contribute to real-world IT solutions.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="card reveal">
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">PHP</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Ionic</div>
+      <div class="skill">Supabase</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects">
+    <div class="project reveal">
+      <h3>PC Reservation System</h3>
+      <p>Ionic + Supabase based reservation and admin dashboard.</p>
+    </div>
+    <div class="project reveal">
+      <h3>Online Reservation System</h3>
+      <p>PHP & MySQL system with login and role-based access.</p>
+    </div>
+    <div class="project reveal">
+      <h3>Login & Registration</h3>
+      <p>Secure authentication with session handling.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <div class="card reveal timeline">
+    <p><strong>Plantation Elementary School</strong> — 2014</p>
+    <p><strong>ICT Strand</strong>, Manolo National High School — 2020</p>
+    <p><strong>BS Information Technology</strong>, Northern Bukidnon State College — 2026</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="card reveal">
+    <p>Email: daryldajao@email.com</p>
+    <p>Phone: 0998745474</p>
+  </div>
+</section>
+
+<footer>
+  <p></p>
+</footer>
+
+<script>
+const reveal=document.querySelectorAll('.reveal');
+function onScroll(){
+  reveal.forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-100){
+      el.classList.add('show');
+    }
+  });
+}
+window.addEventListener('scroll',onScroll);
+window.addEventListener('load',onScroll);
+</script>
+
+</body>
+</html>
